@@ -12,7 +12,7 @@ const HomePage = () => {
     const fetchNotes = async () => {
       setIsLoading(true);
       try {
-        const res = await api.get("/api/notes");
+        const res = await api.get("/notes");
         setNotes(res.data);
       } catch (error) {
         console.error("Failed to fetch notes:", error);

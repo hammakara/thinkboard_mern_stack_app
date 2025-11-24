@@ -10,7 +10,7 @@ export default function NoteCard({ note, setNotes }) {
     e.preventDefault();
     if (!window.confirm("Are you sure  to delete this note")) return;
     try {
-      await api.delete(`/api/notes/${id}`);
+      await api.delete(`/notes/${id}`);
       setNotes((prev) => prev.filter((note) => note._id !== id));
       toast.success("Note deleted successfully!");
     } catch (error) {

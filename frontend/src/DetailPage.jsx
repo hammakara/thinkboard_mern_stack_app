@@ -13,7 +13,7 @@ export default function DetailPage() {
   useEffect(() => {
     const fetchNote = async () => {
       try {
-        const res = await api.get(`/api/notes/${id}`);
+        const res = await api.get(`/notes/${id}`);
         setNote(res.data);
       } catch (error) {
         console.error(error);
@@ -36,7 +36,7 @@ export default function DetailPage() {
     if (!window.confirm("Are you sure  to delete this note")) return;
 
     try {
-      await api.delete(`/api/notes/${id}`);
+      await api.delete(`/notes/${id}`);
       toast.success("Note deleted successfully!");
       navigate("/");
     } catch (error) {
@@ -52,9 +52,9 @@ export default function DetailPage() {
     setSaving(true);
 
     try {
-      await api.put(`/api/notes/${id}`,note)
+      await api.put(`/notes/${id}`,note)
       toast.success("Note update sucesssfully!")
-      
+
     } catch (error) {
       console.error("Error to update note",error)
       toast.error("Error update Note")

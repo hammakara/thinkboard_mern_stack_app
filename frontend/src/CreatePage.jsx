@@ -2,7 +2,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import axios from "axios";
+import api from "./lib/axios";
 
 export default function CreatePage() {
   const [title, setTitle] = useState("");
@@ -17,7 +17,7 @@ export default function CreatePage() {
 
     setIsLoading(true);
     try {
-      await axios.post("http://localhost:5000/api/notes", {
+      await api.post("/notes", {
         title,
         content,
       });
